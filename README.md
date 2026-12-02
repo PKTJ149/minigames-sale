@@ -11,7 +11,7 @@ nothing is saved anywhere.
   Chinese New Year, Halloween, Songkran), each with its own intro show (fireworks, Santa, firecrackers, bats, splash).
 - **The sales film** playing in a phone frame on the right, with play/pause and sound buttons.
   The "สนใจติดต่อฝ่ายบริการลูกค้า" badge on it is a label only; it does not link anywhere yet.
-- **A banner pop-up** that opens on every visit, with four square banners. "ไม่ต้องแสดงอีกในวันนี้" hides it until
+- **A banner pop-up** that opens on every visit, with five square banners. "ไม่ต้องแสดงอีกในวันนี้" hides it until
   midnight in that browser (localStorage key in `banner-popup.tsx`).
 
 ## Run it
@@ -60,7 +60,8 @@ lib/
   use-mounted.ts               true only after hydration (for the pop-up portal)
   vendor/liquid-glass/         liquid-glass-js by Armagan Amcalar, MIT licence (LICENSE inside), turned into an ES module
 public/minigames-preview/
-  banners/                     the four pop-up banners (1040 x 1040)
+  banners/                     the pop-up banners, promo-1 to promo-5 (1040 x 1040); banner-1 to banner-4 are the
+                               previous set, no longer shown
   sale/cards/                  art for the eight cards
   wheels/, pick/, popup/
                                art for the demos
