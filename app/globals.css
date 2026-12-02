@@ -1,0 +1,28 @@
+/* Page-wide basics. The sale page was first built inside a back office whose CSS set these;
+   everything else is in the CSS modules next to each component. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+}
+
+body {
+  /* the sale board sits 24 px in from every edge (sale-preview.module.css counts on this) */
+  padding: 24px;
+  background: #f1eff7;
+  color: #18152a;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Buttons and labels use Kanit (--mg-font, loaded in app/page.tsx). A component can set
+   --font-family to use another font (game-dialog.module.css does). */
+button,
+label {
+  font-family: var(--font-family, var(--mg-font)), sans-serif;
+}
