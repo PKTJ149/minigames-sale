@@ -1,6 +1,7 @@
-# SmartGAME: Minigames sale page
+# SmartGAME: Minigames sale page and login
 
-A one-screen sales page for SmartGAME minigames, handed over from the design team (PK) for development.
+A one-screen sales page for SmartGAME minigames and a back-office login page that promotes it, handed over
+from the design team (PK) for development.
 It is a stand-alone Next.js app with no back end: everything on the page is static (images, video, sound) and
 nothing is saved anywhere.
 
@@ -14,12 +15,23 @@ nothing is saved anywhere.
 - **A banner pop-up** that opens on every visit, with five square banners. "ไม่ต้องแสดงอีกในวันนี้" hides it until
   midnight in that browser (localStorage key in `banner-popup.tsx`).
 
+## The login page (`/login`)
+A mockup of the back-office sign-in, in two panels: the square banner slider on the left, the sign-in card on
+the right (stacked on phones, card first). The page background and the glass wave at the bottom take the colour
+of the banner on show (`tone` in `lib/banners.ts`).
+- The slider glides every 5.5 s and pauses on hover, focus, drag and when the tab is hidden; swipe, arrows,
+  dots and ← → keys move it. Clicking a banner opens the sale page.
+- The card asks for what the real login asks for: username, password, language (Thai / English / Filipino),
+  a "not a robot" check, then a 2FA code. **Nothing is checked or sent**: the robot box is a plain checkbox
+  standing in for Google reCAPTCHA v2, and after the 2FA step the page opens `/` (the real one opens the
+  back-office dashboard). The language picker only shows the choice.
+
 ## Run it
 Needs Node.js 20.9 or later.
 
 ```bash
 npm install
-npm run dev        # http://localhost:3000
+npm run dev        # http://localhost:3000 (sale page), /login (login page)
 ```
 
 Other commands:
@@ -38,12 +50,21 @@ npx tsc --noEmit   # type check
 - CSS Modules for all styles. No Tailwind or UI library.
 - Fonts from Google through `next/font`: IBM Plex Sans Thai (the page text) and Kanit (game screens and buttons).
 - `html2canvas`, used only by the liquid-glass library below.
+- `primeicons` 6.0.1 for the `pi pi-*` icons on the login page (the same icon font the back office uses).
 
 ## Files
 ```
 app/
-  page.tsx                     the page: loads the two fonts, renders <SalePreview>
-  layout.tsx, globals.css      document shell and page-wide basics (box-sizing, body padding, button font)
+  page.tsx                     the sale page: loads the two fonts, renders <SalePreview> in a 24 px padded wrapper
+  layout.tsx, globals.css      document shell and page-wide basics (box-sizing, .sale-page padding, button font)
+  login/
+    page.tsx                   the login page: loads Kanit, IBM Plex Sans Thai and PrimeIcons
+    _components/
+      login-page.tsx           the two panels and the sign-in card (two steps: credentials, then 2FA)
+      login.module.css         its styles and the layout rules for each screen width
+      banner-strip.tsx / .css  the square banner slider
+      glass-wave.tsx / .css    the three glass waves along the bottom, drawn in SVG
+      lang-select.tsx          the language picker
   icon.png                     browser tab icon (the SmartGAME mark)
   _components/
     sale-preview.tsx / .css    the whole page layout: heading, cards, phone with the film
@@ -57,6 +78,7 @@ app/
     pick-sound.ts, wheel-sound.ts
                                sound effects, made in code with the Web Audio API (no audio files)
 lib/
+  banners.ts                   the five square banners (file, alt text, colour pair), shared by the pop-up and the login
   use-mounted.ts               true only after hydration (for the pop-up portal)
   vendor/liquid-glass/         liquid-glass-js by Armagan Amcalar, MIT licence (LICENSE inside), turned into an ES module
 public/minigames-preview/
@@ -67,6 +89,7 @@ public/minigames-preview/
                                art for the demos
   video/                       the sales film (smartgame.mp4, 720 x 1280, 60 s) and its poster
   smartgame-logo.png           the logo
+public/icon/                   login page: AUTO FAST TRACK logo and the three language flags
 ```
 The asset folder is still called `minigames-preview` because that was the page's address in the design
 prototype. Renaming it means changing the paths in the components too.
@@ -78,11 +101,12 @@ cards; see the comments at the top of `sale-preview.module.css`). The board fill
 padding (`--page-offset`). Below 420 px of height the page scrolls.
 
 ## Known limits
-- **Desktop only.** The layout was designed for desktop screens. On a phone (390 px wide) the phone frame fills the
+- **The sale page is desktop only.** The layout was designed for desktop screens. On a phone (390 px wide) the phone frame fills the
   screen and the heading and cards don't fit. A mobile layout has not been designed yet; ask PK before building one.
 - The glass effect takes a snapshot of the page with html2canvas. On very small windows html2canvas logs
   "addColorStop ... non-finite" in the console; the page still shows.
 - The contact badge has no link or action yet.
+- The login page signs nobody in (see above). Its title and footnote still say LSM-SYSTEM, as in the design.
 - Demo numbers, dates and names inside the game screens are sample data from the design.
 
 ## Questions

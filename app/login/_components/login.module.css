@@ -1,0 +1,588 @@
+/* Registered so the page can fade smoothly from one banner's colours to the next */
+@property --tone-a {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ffb02e;
+}
+
+@property --tone-b {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ff6a1a;
+}
+
+/* Login mockup (PK, 02-12-2026): light page with a glass wave, two panels: the 1:1 banner slider on
+   the left, the sign-in card on the right. */
+.page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 20px 32px 32px;
+  overflow: hidden;
+  background:
+    radial-gradient(55% 45% at 10% 6%, color-mix(in srgb, var(--tone-a) 18%, transparent) 0%, transparent 70%),
+    radial-gradient(50% 45% at 92% 14%, color-mix(in srgb, var(--tone-b) 15%, transparent) 0%, transparent 70%),
+    linear-gradient(180deg, color-mix(in srgb, var(--tone-a) 7%, #f7f9fd) 0%, #ffffff 72%);
+  transition:
+    --tone-a 1100ms cubic-bezier(0.65, 0, 0.35, 1),
+    --tone-b 1100ms cubic-bezier(0.65, 0, 0.35, 1);
+  color: #0f1a3d;
+  font-family: var(--mg-font), Kanit, sans-serif;
+  /* Square banner: as big as the screen height allows (about 200px goes to the padding, header, dots
+     and footnote) and as the width left over next to the 440px card; between 320px and 600px. */
+  --gap: 56px;
+  --form-w: 440px;
+  --banner-w: clamp(320px, min(100svh - 200px, 100vw - 64px - var(--gap) - var(--form-w)), 600px);
+}
+
+.header,
+.main {
+  position: relative;
+  z-index: 1;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: min(calc(var(--banner-w) + var(--gap) + var(--form-w)), 100%);
+  margin: 0 auto 16px;
+}
+
+.logo {
+  width: 112px;
+  height: auto;
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 6px 14px;
+  border: 1px solid rgba(110, 76, 255, 0.18);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7);
+  color: #4c2fd1;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.kickerDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #6e4cff;
+  box-shadow: 0 0 0 4px rgba(110, 76, 255, 0.18);
+}
+
+/* Two panels side by side, centred both ways. The footnote wraps onto its own row underneath. */
+.main {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: center;
+  justify-content: center;
+  gap: 24px var(--gap);
+}
+
+/* left panel (comes second in the DOM, see login-page.tsx) */
+.banner {
+  position: relative;
+  order: -1;
+  width: var(--banner-w);
+}
+
+/* ---- sign-in card ---- */
+/* heading above the card + the card itself */
+.signIn {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  width: min(var(--form-w), 100%);
+  font-family: var(--login-font), "IBM Plex Sans Thai", sans-serif;
+}
+
+/* soft blob in the banner's colours behind the card, so the glass has something to bend */
+.signIn::before {
+  content: "";
+  position: absolute;
+  inset: 22% -18% -6%;
+  z-index: -1;
+  background:
+    radial-gradient(45% 55% at 22% 40%, color-mix(in srgb, var(--tone-a) 55%, transparent) 0%, transparent 100%),
+    radial-gradient(45% 55% at 80% 68%, color-mix(in srgb, var(--tone-b) 45%, transparent) 0%, transparent 100%);
+  filter: blur(36px);
+  pointer-events: none;
+}
+
+/* the title is centred on its own; the demo pill hangs off its right side so it doesn't push it */
+.heading {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.heading .demo {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 10px);
+  white-space: nowrap;
+  transform: translateY(-50%);
+}
+
+/* Liquid glass (PK, 22-11-2026): see-through, heavy blur + saturation, a bright rim and a top sheen */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 24px 28px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 28px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.58) 0%, rgba(255, 255, 255, 0.24) 52%, rgba(255, 255, 255, 0.4) 100%);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.95),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.35),
+    inset 0 0 28px rgba(255, 255, 255, 0.35),
+    0 1px 2px rgba(30, 41, 89, 0.06),
+    0 28px 64px -28px rgba(30, 41, 89, 0.4);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  backdrop-filter: blur(22px) saturate(180%);
+}
+
+/* specular rim: bright at the top-left and bottom-right corners, fading along the sides */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 1) 0%,
+    rgba(255, 255, 255, 0.2) 32%,
+    rgba(255, 255, 255, 0) 55%,
+    rgba(255, 255, 255, 0.7) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+/* glossy sheen across the top third */
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: 42%;
+  border-radius: 28px 28px 60% 60% / 28px 28px 32px 32px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0) 100%);
+  pointer-events: none;
+}
+
+/* app/globals.css sets Kanit on button and label (the back office this came from forced it with
+   !important). Inside the card only, IBM Plex Sans Thai wins. */
+.card :is(input, button, label) {
+  font-family: var(--login-font), "IBM Plex Sans Thai", sans-serif !important;
+}
+
+.demo {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #fff6db;
+  color: #7a5200;
+  font-size: 12px;
+}
+
+.title {
+  margin: 0;
+  color: #0f1a3d;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.sub {
+  margin: 0 0 14px;
+  color: #3b4560;
+  font-size: 14px;
+}
+
+.label {
+  margin: 0 0 4px;
+  color: #1f2a44;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  margin-bottom: 10px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.62);
+  box-shadow: inset 0 1px 2px rgba(30, 41, 89, 0.07);
+  color: #5b6478;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.field:focus-within {
+  border-color: #6e4cff;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(110, 76, 255, 0.15);
+}
+
+.field input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #0f1a3d;
+  font: inherit;
+  font-size: 16px;
+}
+
+.field input::placeholder {
+  color: #9aa3b5;
+}
+
+.eye {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-right: -8px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: #5b6478;
+  cursor: pointer;
+}
+
+/* ---- language dropdown (same options as the original) ---- */
+.lang {
+  position: relative;
+}
+
+.langButton {
+  width: 100%;
+  color: #0f1a3d;
+  font: inherit;
+  font-size: 16px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.langButton:focus-visible {
+  border-color: #6e4cff;
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(110, 76, 255, 0.15);
+}
+
+.langButton img,
+.langOption img {
+  border-radius: 50%;
+}
+
+.langText {
+  flex: 1;
+}
+
+.langChevron {
+  color: #7a8399;
+  font-size: 12px;
+}
+
+.langList {
+  position: absolute;
+  top: calc(100% - 6px);
+  right: 0;
+  left: 0;
+  z-index: 20;
+  margin: 0;
+  padding: 6px;
+  border: 1px solid #e3e7f0;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 16px 32px -12px rgba(30, 41, 89, 0.3);
+  list-style: none;
+}
+
+.langOption {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 0 10px;
+  border-radius: 8px;
+  color: #1f2a44;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.langOptionActive {
+  background: #f1eeff;
+}
+
+.langCheck {
+  margin-left: auto;
+  color: #6e4cff;
+  font-size: 12px;
+}
+
+/* ---- "not a robot" check, stands in for the original's reCAPTCHA ---- */
+.robot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 48px;
+  margin: 4px 0 14px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.62);
+  box-shadow: inset 0 1px 2px rgba(30, 41, 89, 0.07);
+  color: #1f2a44;
+  font-size: 15px;
+  cursor: pointer;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease;
+}
+
+.robot input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.robotBox {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 2px solid #b9c1d6;
+  border-radius: 6px;
+  background: #fff;
+  color: transparent;
+  font-size: 13px;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.robotIcon {
+  margin-left: auto;
+  color: #9aa3b5;
+  font-size: 20px;
+}
+
+.robotDone {
+  border-color: #86d9a8;
+  background: #f1fbf5;
+}
+
+.robotDone .robotBox {
+  border-color: #16a34a;
+  background: #16a34a;
+  color: #fff;
+}
+
+.robotDone .robotIcon {
+  color: #16a34a;
+}
+
+.robot:has(input:focus-visible) {
+  outline: 3px solid #6e4cff;
+  outline-offset: 2px;
+}
+
+/* back to step 1 from the 2FA step */
+.back {
+  display: inline-flex;
+  align-self: center;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 6px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: #4c2fd1;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.back:focus-visible {
+  outline: 3px solid #6e4cff;
+  outline-offset: 2px;
+}
+
+.submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 48px;
+  /* the original's green (.btn-login-style: #74ad5a → #68a54b, border #3b6e22), one step deeper so
+     the white label passes 4.5:1 contrast (PK, 22-11-2026) */
+  border: 1px solid #3b6e22;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #4f8f34 0%, #3f7a2a 100%);
+  box-shadow: 0 10px 24px rgba(63, 122, 42, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  color: #fff;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform 160ms cubic-bezier(0.23, 1, 0.32, 1),
+    box-shadow 160ms ease;
+}
+
+.submit:active {
+  transform: scale(0.98);
+}
+
+/* waiting for the robot check */
+.submit:disabled {
+  box-shadow: none;
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.submit[aria-busy="true"] {
+  cursor: progress;
+  opacity: 0.85;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .submit:hover:not(:disabled) {
+    background: linear-gradient(180deg, #57993b 0%, #458230 100%);
+    box-shadow: 0 14px 30px rgba(63, 122, 42, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  }
+
+  .eye:hover,
+  .back:hover {
+    background: #eef0f6;
+  }
+}
+
+.eye:focus-visible,
+.submit:focus-visible {
+  outline: 3px solid #6e4cff;
+  outline-offset: 3px;
+}
+
+.footnote {
+  flex-basis: 100%;
+  margin: 0;
+  color: #6b7489;
+  font-size: 12px;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page {
+    transition: none;
+  }
+}
+
+/* Not enough room for both panels: stack them, card first, banner underneath */
+@media (max-width: 900px) {
+  .page {
+    --banner-w: min(480px, 100%);
+  }
+
+  .header {
+    width: min(480px, 100%);
+  }
+
+  .main {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 24px;
+  }
+
+  .banner {
+    order: 0;
+  }
+}
+
+/* Phones: tighter padding */
+@media (max-width: 640px) {
+  .page {
+    padding: 16px 16px 24px;
+  }
+
+  .header {
+    margin-bottom: 14px;
+  }
+
+  .logo {
+    width: 88px;
+  }
+
+  .kicker {
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+
+  .main {
+    gap: 16px;
+  }
+
+  .card {
+    padding: 22px 20px 18px;
+  }
+
+  .title {
+    font-size: 24px;
+  }
+}
+
+/* Icon sizes as the page was signed off in the back office: its theme CSS loaded after this file and
+   set every PrimeIcons icon to 1rem (so the sizes above for .pi icons never showed), except the
+   chevron-down, forced to 12px. Kept that way so the page looks the same. */
+.page :global(.pi) {
+  font-size: 1rem;
+}
+
+.page :global(.pi-chevron-down) {
+  font-size: 12px;
+}

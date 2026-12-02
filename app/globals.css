@@ -12,12 +12,16 @@ body {
 }
 
 body {
-  /* the sale board sits 24 px in from every edge (sale-preview.module.css counts on this) */
-  padding: 24px;
   background: #f1eff7;
   color: #18152a;
   font-size: 14px;
   -webkit-font-smoothing: antialiased;
+}
+
+/* The sale board sits 24 px in from every edge (sale-preview.module.css counts on this).
+   Set on a wrapper in app/page.tsx, not on body, so /login can fill the screen. */
+.sale-page {
+  padding: 24px;
 }
 
 /* Buttons and labels use Kanit (--mg-font, loaded in app/page.tsx). A component can set

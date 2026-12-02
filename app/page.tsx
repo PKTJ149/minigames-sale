@@ -26,5 +26,9 @@ const plexThai = IBM_Plex_Sans_Thai({
 // The Minigames sale page: PK's Figma layout in a lighter, calmer style (23-11-2026), one screen, no page scroll.
 // The sales film plays in the phone; the three wheel cards open a playable demo.
 export default function MinigamesPreviewPage() {
-  return <SalePreview fontClassName={`${kanit.variable} ${plexThai.variable}`} />;
+  return (
+    <div className="sale-page">
+      <SalePreview fontClassName={`${kanit.variable} ${plexThai.variable}`} />
+    </div>
+  );
 }

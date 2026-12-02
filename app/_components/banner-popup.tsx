@@ -3,6 +3,7 @@
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
+import { SQUARE_BANNERS } from "@/lib/banners";
 import { useMounted } from "@/lib/use-mounted";
 import styles from "./banner-popup.module.css";
 
@@ -11,13 +12,7 @@ import styles from "./banner-popup.module.css";
 // (paused while the pointer is over them). Close with the X, a click outside, or Esc. A "don't show again today"
 // tick box keeps it shut until midnight, in this browser only (localStorage, a viewer's own convenience).
 // The Missions sale page shows the same banners (PK, 24-11-2026) in its own orange, with its own "hidden today".
-const BANNERS = [
-  { src: "/minigames-preview/banners/promo-1.webp", alt: "ยอดเล่นเยอะ แต่ยอดฝากน้อย ต่อยอดการตลาดด้วย Minigame: กระตุ้นยอดฝากเงินผ่านกิจกรรมและภารกิจ" },
-  { src: "/minigames-preview/banners/promo-2.webp", alt: "ยอดเล่นเยอะ แต่ยอดฝากน้อย ต่อยอดการตลาดด้วย Minigame: เล่นสนุกได้รางวัล ฝากน้อยแต่ได้มาก เพิ่มยอดฝากได้จริง" },
-  { src: "/minigames-preview/banners/promo-3.webp", alt: "ลูกค้าใหม่หายาก ดึงลูกค้าเก่าให้กลับมาง่ายกว่า: สร้างเหตุผลให้ลูกค้ากลับมาใช้งานเว็บด้วย Mission & Minigame" },
-  { src: "/minigames-preview/banners/promo-4.webp", alt: "คุณจะทำอะไร เพื่อให้ลูกค้ากลับมาในวันพรุ่งนี้: สร้างเหตุผลให้ลูกค้ากลับมาด้วย Mission และ Minigame ปรับแต่งได้ตามใจ ให้ตรงตามเป้าหมายทางการตลาดของคุณ" },
-  { src: "/minigames-preview/banners/promo-5.webp", alt: "คุณจะทำอะไร เพื่อให้ลูกค้ากลับมาในวันพรุ่งนี้: ปรับแต่งเกมและภารกิจให้ตรงความต้องการด้วย Mission และ Minigame" },
-];
+const BANNERS = SQUARE_BANNERS;
 const EVERY = 4500; // ms per banner
 const MINIGAMES_HIDE_KEY = "minigames-banner-hidden-on";
 
