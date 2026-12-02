@@ -195,8 +195,8 @@
   pointer-events: none;
 }
 
-/* app/globals.css sets Kanit on button and label (the back office this came from forced it with
-   !important). Inside the card only, IBM Plex Sans Thai wins. */
+/* The original LSM CSS forces Kanit on button/label and Sarabun on input with !important
+   (public/lsm-css, untouched). Inside the card only, IBM Plex Sans Thai wins. */
 .card :is(input, button, label) {
   font-family: var(--login-font), "IBM Plex Sans Thai", sans-serif !important;
 }
@@ -574,15 +574,4 @@
   .title {
     font-size: 24px;
   }
-}
-
-/* Icon sizes as the page was signed off in the back office: its theme CSS loaded after this file and
-   set every PrimeIcons icon to 1rem (so the sizes above for .pi icons never showed), except the
-   chevron-down, forced to 12px. Kept that way so the page looks the same. */
-.page :global(.pi) {
-  font-size: 1rem;
-}
-
-.page :global(.pi-chevron-down) {
-  font-size: 12px;
 }

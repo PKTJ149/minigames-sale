@@ -12,7 +12,7 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
-    // images, video and sound
+    // Original site's files mirrored unchanged (ckeditor.js, asColorPicker, lord-icon …)
     "public/**",
   ]),
 ]);

@@ -3,7 +3,7 @@
 
 import { animate, motion, useMotionValue, useReducedMotion, type PanInfo } from "motion/react";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { BANNER_UI, SQUARE_BANNERS } from "@/lib/banners";
+import { BANNER_UI, SQUARE_BANNERS } from "@/components/promo-banners/banners";
 import styles from "./banner-strip.module.css";
 
 // The shared square banner set (PK, 02-12-2026), with each banner's colour pair for the page tint.

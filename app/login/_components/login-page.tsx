@@ -12,7 +12,7 @@ import styles from "./login.module.css";
 // Mockup login. Our own layout (PK, 02-12-2026): two panels, the 1:1 banner slider on the left and the
 // sign-in card on the right (stacked on phones, card first); the background and glass wave take the
 // colour of the banner on show.
-// The card asks for the same things as the original LSM back-office login:
+// The card asks for the same things as the original LSM login (lsm-bo-reference/source/_nuxt/a3012f3.js):
 // username, password, language, a "not a robot" check, then a 2FA code. Nothing is checked or saved.
 export function LoginPage({ fontClassName }: { fontClassName: string }) {
   const router = useRouter();
@@ -41,8 +41,7 @@ export function LoginPage({ fontClassName }: { fontClassName: string }) {
   const onVerify = (e: FormEvent) => {
     e.preventDefault();
     if (loading) return;
-    // In the back-office prototype this went to the dashboard; this repo has none, so it opens the sale page.
-    afterPause(() => router.push("/"));
+    afterPause(() => router.push("/dashboard"));
   };
 
   const spinner = (text: string) => (
@@ -179,7 +178,7 @@ export function LoginPage({ fontClassName }: { fontClassName: string }) {
           </div>
 
           <div className={styles.banner}>
-            <BannerStrip onOpen={() => router.push("/")} onIndexChange={setBannerIndex} />
+            <BannerStrip onOpen={() => router.push("/minigames-preview")} onIndexChange={setBannerIndex} />
           </div>
 
           <p className={styles.footnote}>V 1.0.0 · © LSM-SYSTEM</p>

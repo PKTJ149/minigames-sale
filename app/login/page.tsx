@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Sans_Thai, Kanit } from "next/font/google";
 import { LoginPage } from "./_components/login-page";
-// PrimeIcons 6.0.1: the "pi pi-*" icons on this page (the same icon font the back office used)
-import "primeicons/primeicons.css";
 
 export const metadata: Metadata = { title: "LSM-SYSTEM: เข้าสู่ระบบ" };
 
@@ -22,8 +20,8 @@ const plexThai = IBM_Plex_Sans_Thai({
   display: "swap",
 });
 
-// Login page mockup (PK 16/11/2026): the promo banners auto-slide on the left, and the sign-in
-// card checks nothing; after the 2FA step it opens the sale page at /.
+// Our own login page (mockup, PK 16/11/2026): no shell, the promo banners auto-slide on the left,
+// and "เข้าสู่ระบบ" goes straight to the dashboard without checking anything.
 export default function Login() {
   return <LoginPage fontClassName={`${kanit.variable} ${plexThai.variable}`} />;
 }
