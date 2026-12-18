@@ -1,6 +1,6 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { Fragment, type MouseEvent } from "react";
 import { Badge } from "@/components/primevue/badge";
 import { Button } from "@/components/primevue/button";
@@ -9,6 +9,9 @@ import { hideTooltip, showTooltip, toggleStyleClass, type StyleClassOptions } fr
 
 // layouts/Header (data-v-fe864a8e). Every element of the original carries the scoped attribute.
 const V = { "data-v-fe864a8e": "" };
+
+// Pages that also exist in the new design (app/(new)/new/...); "design ใหม่" opens the same one there
+const NEW_DESIGN_PAGES = ["/dashboard", "/minigames-preview", "/missions-preview"];
 
 const ICON_LINK =
   "flex p-2 align-items-center hover:bg-bluegray-900 border-round text-bluegray-100 hover:text-bluegray-50 font-medium border-round cursor-pointer transition-colors transition-duration-150 lg:border-circle p-ripple";
@@ -49,6 +52,7 @@ type TopbarProps = { shell: ShellData; onToggleSidebar: () => void };
 
 export function Topbar({ shell, onToggleSidebar }: TopbarProps) {
   const router = useRouter();
+  const pathname = usePathname();
   const b = shell.badges;
 
   const go = (route: string) => (e: MouseEvent<HTMLElement>) => {
@@ -121,12 +125,15 @@ export function Topbar({ shell, onToggleSidebar }: TopbarProps) {
                 {shell.merchantName}
               </h3>
             </div>{" "}
-            {/* ORIGINAL: switches this session to the new back office design (never used here) */}
+            {/* Opens the same page in the new back office design. Only the dashboard and our two sale pages exist
+                there (PK, 18-12-2026); every other page opens the new dashboard.
+                ORIGINAL: opens the same page in the new design. */}
             <Button
               scope="data-v-fe864a8e"
               className="p-button-sm p-button-outlined p-button-secondary ml-3 btn-switch-version"
               icon="pi pi-sync"
               label="design ใหม่"
+              onClick={() => router.push(NEW_DESIGN_PAGES.includes(pathname) ? `/new${pathname}` : "/new/dashboard")}
             />
           </div>
         </div>{" "}

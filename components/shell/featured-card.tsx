@@ -5,7 +5,14 @@ import styles from "./featured-card.module.css";
 
 // The chrome-and-glass card round our featured menu rows (Minigames, ภารกิจ) in the sidebar; the look is all in
 // featured-card.module.css. It is an <li> because the sidebar lists its items in <li>s; the rows go inside.
-export function FeaturedCard({ children, className, onPointerMove, ...rest }: ComponentPropsWithoutRef<"li">) {
+// tone "light": a white face, for the new design's white sidebar (the old design keeps the dark one)
+export function FeaturedCard({
+  children,
+  className,
+  onPointerMove,
+  tone,
+  ...rest
+}: ComponentPropsWithoutRef<"li"> & { tone?: "light" }) {
   // the sheen follows the pointer: move a CSS variable, so React does not re-render on every mouse move
   function track(e: PointerEvent<HTMLLIElement>) {
     const box = e.currentTarget.getBoundingClientRect();
@@ -15,7 +22,11 @@ export function FeaturedCard({ children, className, onPointerMove, ...rest }: Co
   }
 
   return (
-    <li {...rest} className={className ? `${styles.card} ${className}` : styles.card} onPointerMove={track}>
+    <li
+      {...rest}
+      className={[styles.card, tone === "light" && styles.light, className].filter(Boolean).join(" ")}
+      onPointerMove={track}
+    >
       <span aria-hidden className={styles.halo}>
         <span className={`${styles.orbit} ${styles.haloLight}`} />
       </span>

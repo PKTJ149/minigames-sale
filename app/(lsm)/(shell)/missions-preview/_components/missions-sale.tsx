@@ -89,7 +89,9 @@ export function MissionsSale({ fontClassName }: { fontClassName: string }) {
 
         <div className={`${styles.side} ${styles.sideLeft}`}>
           <header className={styles.head}>
-            <img src="/missions-preview/smartplay-logo-white.png" alt="SmartPLAY" className={styles.logo} width={1200} height={209} />
+            <img src="/missions-preview/smartplay-logo-white.png" alt="SmartPLAY" className={`${styles.logo} ${styles.logoDarkBoard}`} width={1200} height={209} />
+            {/* the colour logo, for the light board inside the new design (CSS shows one of the two) */}
+            <img src="/missions-preview/smartplay-logo-trimmed.png" alt="SmartPLAY" className={`${styles.logo} ${styles.logoLightBoard}`} width={1071} height={187} />
             <span className={styles.eyebrow}>
               <EyebrowIcon />
               ภารกิจใหม่ทุกวัน วนรอบให้เองอัตโนมัติ

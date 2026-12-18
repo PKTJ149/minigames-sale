@@ -41,6 +41,7 @@ browser).
 |---|---|
 | `/login` | Login mockup. Asks for what the real login asks for (username, password, language, a "not a robot" check standing in for Google reCAPTCHA v2, then a 2FA code). The page tint and the glass wave at the bottom follow the colour of the banner on show. |
 | `/dashboard` | The back office dashboard, rebuilt from the original with mock numbers. |
+| `/new/dashboard` | **New back office design**, opened by "design ใหม่" in the top bar; "design เก่า" goes back to the same page in the old design. Only the dashboard and the two sale pages (`/new/minigames-preview`, `/new/missions-preview`, from the Minigames / ภารกิจ card under โปรโมชั่น, as in the old menu) are built: the other menu items and header buttons show but do nothing. Same mock numbers as `/dashboard`. |
 | `/minigames-preview` | **Minigames sale page.** Heading, eight game cards that each open a playable demo ("ทดลองเล่น"), and the sales film in a phone frame. |
 | `/missions-preview` | **Missions sale page.** The same idea for missions, with its own film and mission screens. |
 | any other menu item | The shell with that menu item highlighted and an empty content area. Those pages are not built. |
@@ -51,7 +52,7 @@ browser).
   the docs for this exact version are in `node_modules/next/dist/docs/`.
 - `motion` (Framer Motion) for the animations.
 - The back office look comes from the original LSM-SYSTEM CSS, loaded unchanged from `public/lsm-css/`
-  (75 files, in order, see `app/layout.tsx`). It includes PrimeVue's theme and the PrimeIcons font (`pi pi-*`).
+  (75 files, in order, see `app/(lsm)/layout.tsx`). It includes PrimeVue's theme and the PrimeIcons font (`pi pi-*`).
   The new pages (login, the two sale pages, the menu cards) use CSS Modules next to each component.
 - Fonts from Google through `next/font`: Kanit and IBM Plex Sans Thai.
 - `html2canvas`, used only by the liquid-glass library in `lib/vendor/liquid-glass/` (MIT, LICENSE inside).
@@ -59,17 +60,25 @@ browser).
 ## Files
 ```
 app/
-  layout.tsx                   document shell; loads the 75 original stylesheets
-  login/                       the login page (no shell)
-  (shell)/                     every page inside the back office: top bar + left menu around the content
-    layout.tsx
-    dashboard/
-    minigames-preview/         Minigames sale page and its demos
-    missions-preview/          Missions sale page
-    minigames/                 older promo page (see above)
-    [...slug]/                 every menu item that is not built: empty shell
+  (lsm)/                       the back office as it is today ("design เก่า")
+    layout.tsx                 root layout; loads the 75 original stylesheets
+    login/                     the login page (no shell)
+    (shell)/                   every page inside the back office: top bar + left menu around the content
+      layout.tsx
+      dashboard/
+      minigames-preview/       Minigames sale page and its demos
+      missions-preview/        Missions sale page
+      minigames/               older promo page (see above)
+      [...slug]/               every menu item that is not built: empty shell
+  (new)/                       the new back office design ("design ใหม่"): its dashboard and our two sale pages
+    layout.tsx                 root layout; loads the new design's CSS
+    new/dashboard/             /new/dashboard
+    new/minigames-preview/     the same Minigames sale page, inside the new design
+    new/missions-preview/      the same Missions sale page, inside the new design
+    new/sale-frame.tsx         tells the sale pages how big the new shell is
 components/
   shell/                       top bar, sidebar, support widget, the Minigames / ภารกิจ menu cards
+  new-design/                  the new design's sidebar + header (new-shell.tsx) and its Lucide icons (icon.tsx)
   promo-banners/banners.ts     the five square banners, used by the login slider and both pop-ups
   primevue/                    React versions of the PrimeVue parts the original uses
 lib/
@@ -79,6 +88,7 @@ lib/
   config/minigames.ts          contact link and the wallet site URL
 public/
   lsm-css/                     the original CSS (do not edit)
+  new-design/                  the new design's original CSS, fonts and logo (do not edit)
   minigames-preview/           banners, game art and the Minigames film
   missions-preview/            art and the Missions film
   icon/, images/, background/  back office logos, flags, images
@@ -90,6 +100,12 @@ The shell (top bar, menu, dashboard) copies the original LSM-SYSTEM back office:
 element order and copy. Comments marked `ORIGINAL:` describe original behaviour that was not copied, and
 `ORIGINAL BUG (kept on purpose …)` marks original bugs copied on purpose. The menu badge counts and account
 name in `lib/mock/shell.ts` are values the original showed on one day.
+
+## The two designs
+The original back office is getting a new design (Next.js + Tailwind) next to the current one (Nuxt + PrimeVue).
+Their CSS would clash, so each has its own root layout (`app/(lsm)/layout.tsx`, `app/(new)/layout.tsx`).
+Moving between them reloads the whole page, so only one design's CSS is loaded at a time. The new design's CSS
+in `public/new-design/` is the original file, unchanged; the markup copies the original's class names.
 
 ## Known limits
 - **Desktop first.** The sale pages were designed for desktop screens; on a phone they don't fit. Ask PK before

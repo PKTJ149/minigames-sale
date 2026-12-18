@@ -7,7 +7,8 @@
    (from the board), --s for the cards (from the space left under the heading, so they never overflow it). */
 .page {
   /* Measured: top bar 72 px + bottom margin/padding 24 px, plus a little air */
-  --shell-offset: 100px;
+  /* the new design's shell sets --sale-shell-offset (app/(new)/new/sale-frame.tsx) */
+  --shell-offset: var(--sale-shell-offset, 100px);
   /* the whole screen height under the shell (PK, 23-11-2026: grow with the screen); on very short
      screens it stops at 420 px and the page scrolls */
   --page-h: max(420px, calc(100dvh - var(--shell-offset)));

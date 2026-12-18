@@ -2,6 +2,7 @@
 // become a real fetch() to the original endpoints without touching the page.
 import {
   affiliateMembersMock,
+  dailyTrendMock,
   paymentTotalsMock,
   rebateMock,
   reportDashboardMock,
@@ -31,6 +32,7 @@ export type DashboardData = {
   affiliateMembers: number;
   rebate: typeof rebateMock;
   walletPayments: WalletPayment[];
+  dailyTrend: { deposit: number; withdraw: number }[]; // new design only: one entry per day of the month
 };
 
 // The mock ignores the range: it always returns what the original showed for 16/11/2026.
@@ -42,5 +44,6 @@ export async function getDashboard(range?: DateRange): Promise<DashboardData> {
     affiliateMembers: affiliateMembersMock,
     rebate: rebateMock,
     walletPayments: walletPaymentsMock as WalletPayment[],
+    dailyTrend: dailyTrendMock,
   };
 }

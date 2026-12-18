@@ -15,7 +15,8 @@
 
 @media (min-width: 1024px) {
   .veil {
-    --side: 241px;
+    /* the new design's sidebar is wider: it sets --sale-sidebar (app/(new)/new/sale-frame.tsx) */
+    --side: var(--sale-sidebar, 241px);
   }
 }
 

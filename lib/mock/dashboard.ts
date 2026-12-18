@@ -80,3 +80,12 @@ export const walletPaymentsMock = [
   { provider: "OneSlip - SlipExpress", is_open_deposit: null, is_open_withdraw: null, fee_deposit: "0.00", fee_withdraw: "0", fee_constant_deposit: "0", fee_constant_withdraw: "0", balance: "242.00", min_deposit: "0", max_deposit: "0", min_withdraw: "0", max_withdraw: "0" },
   { provider: "OneSlip - พิกุล เงิน", is_open_deposit: null, is_open_withdraw: null, fee_deposit: "0.00", fee_withdraw: "0", fee_constant_deposit: "0", fee_constant_withdraw: "0", balance: "102.00", min_deposit: "0", max_deposit: "0", min_withdraw: "0", max_withdraw: "0" },
 ];
+
+// New design only: the daily deposit / withdrawal chart for this month ("แนวโน้มฝาก-ถอน รายวัน").
+// Made-up numbers in the same range as the original's chart (it showed 2,270.00 in and 700.00 out on 18/12/2026).
+export const dailyTrendMock: { deposit: number; withdraw: number }[] = [
+  [0, 0], [55, 0], [0, 0], [300, 200], [0, 0], [180, 0], [40, 0], [60, 0], [500, 500],
+  [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [1135, 0], [0, 0],
+  [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0],
+  [0, 0], [0, 0], [0, 0], [0, 0],
+].map(([deposit, withdraw]) => ({ deposit, withdraw }));
